@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import Log from "../components/Log";
 import Home from "../components/Home";
+import Cart from "../components/Cart";
 const Router = () => {
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
@@ -13,7 +14,10 @@ const Router = () => {
   return (
     <Routes>
       {token ? (
-        <Route path="/" element={<Home />}/>
+        <>
+          <Route path="/" element={<Home />} />
+          <Route path="/cart" element={<Cart />} />
+        </>
       ) : (
         <Route path="/login" element={<Log />} />
       )}
