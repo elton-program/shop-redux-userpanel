@@ -11,7 +11,7 @@ export const productApi = createApi({
     getCategories: builder.query({
       query: () => `categories`,
     }),
-    getProducts: builder.query({
+    getProducts: builder.query({ 
       query: () => `products`,
     }),
   }),

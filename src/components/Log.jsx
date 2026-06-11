@@ -11,11 +11,9 @@ const Log = () => {
   const [load, setload] = useState(false);
   const handle = (e) => {
     setUsername(e.target.value.trim());
-  };
-  const handleP = (e) => {
+  };const handleP = (e) => {
     setPassword(e.target.value.trim());
-  };
-  const handleSub = (e) => {
+  };const handleSub = (e) => {
     e.preventDefault();
     setload(true);
     if (username === orgname && password === orgpass) {
@@ -27,8 +25,7 @@ const Log = () => {
       console.log(error);
       setload(false);
     }
-  };
-  return (
+  };return (
     <div>
       <form className="div" onSubmit={handleSub}>
         <input

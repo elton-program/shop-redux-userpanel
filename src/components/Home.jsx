@@ -6,11 +6,13 @@ import {
 import "../App.css";
 import Swiper from "../swiper/Swiper";
 import { data } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { addToCart } from "../features/CartSlice";
 const Home = () => {
   const dispatch = useDispatch();
+  const cart = useSelector((state) => state.cart.cart);
   const {
     data: product,
     isError,
@@ -26,9 +28,8 @@ const Home = () => {
     }
   }, [product]);
   const finder = (id) => {
-    setFakeData(
-      product.map((item, index) => (item.categoryId == id ? item : null)),
-    );
+    const result = product.filter((item) => item.categoryId == id);
+    setFakeData(result);
   };
   if (isLoading) return <h1>Loading......</h1>;
   if (isError) return <h1>{error.message}</h1>;
@@ -38,7 +39,7 @@ const Home = () => {
         <div className="wrap-nav">
           <div className="navbar">
             <Link to="/">Home</Link>
-            <Link to="/cart">Korzinga</Link>
+            <Link to="/cart">Korzinga ({cart.length})</Link>
           </div>
         </div>
         <div>
@@ -72,32 +73,9 @@ const Home = () => {
                   <p>Rating: {p?.rating}</p>
                   <p>Price: {p?.price}</p>
                   <p>Review-Count: {p?.reviewCount}</p>
-                </div>
-              ) : null,
-            )}
-          </div>
-          <h1 className="h">All Products</h1>
-          <div className="wrap">
-            {product?.map((p) =>
-              p ? (
-                <div className="mini" key={p?.id}>
-                  <div className="img-wrap">
-                    <img src={p?.image} className="im" alt="" />
-                  </div>
-                  <h2>{p?.title}</h2>
-                  <p>Rating: {p?.rating}</p>
-                  <p>Price: {p?.price}</p>
-                  <p>Review-Count: {p?.reviewCount}</p>
-                  <div className="display">
-                    <p>Korzinkaga: </p>
-                    <button
-                      onClick={() => {
-                        dispatch(addToCart(p));
-                      }}
-                    >
-                      ❤️
-                    </button>
-                  </div>
+                  <button className="btn b" onClick={() => dispatch(addToCart(p))}>
+                    Add To Basket
+                  </button>
                 </div>
               ) : null,
             )}

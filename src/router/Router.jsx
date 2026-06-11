@@ -11,7 +11,7 @@ const Router = () => {
       navigate("/login");
     }
   }, [token, navigate]);
-  return (
+  return ( 
     <Routes>
       {token ? (
         <>
@@ -24,5 +24,4 @@ const Router = () => {
     </Routes>
   );
 };
-
 export default Router;
