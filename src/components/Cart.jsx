@@ -1,15 +1,32 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
 import "../App.css";
+import { Link, useNavigate } from "react-router-dom";
 import {
   incrementCount,
   decrementCount,
   CartMinus,
 } from "../features/CartSlice";
+import Log from "./Log";
 const Cart = () => {
   const cart = useSelector((state) => state.cart.cart);
+  const guestMod = useSelector((state) => state.cart.guestMod);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const SotibOlish = () => {
+    if (cart.length) {
+      if (guestMod) {
+        localStorage.removeItem("token");
+        localStorage.setItem("olindi", "true");
+        navigate("/log");
+      } else {
+        alert("Yangi tolovlar bilan tabriklaymiz 😊");
+      }
+    } else {
+      alert("mahsulot yoq");
+      return;
+    }
+  };
   return (
     <div>
       <div className="wrap-nav">
@@ -57,7 +74,14 @@ const Cart = () => {
         </div>
 
         <div className="room">
-          <button className="sotib btn1">Sotib olish !</button>
+          <button
+            className="sotib btn1"
+            onClick={() => {
+              SotibOlish();
+            }}
+          >
+            Sotib olish !
+          </button>
         </div>
       </div>
       <div className="shop p">

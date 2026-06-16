@@ -39,7 +39,7 @@ const Home = () => {
         <div className="wrap-nav">
           <div className="navbar">
             <Link to="/">Home</Link>
-            <Link to="/cart">Korzinga ({cart.length})</Link>
+            <Link to="/cart">Basket ({cart.length})</Link>
           </div>
         </div>
         <div>
