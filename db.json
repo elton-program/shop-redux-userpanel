@@ -1,4 +1,26 @@
 {
+  "users": [
+    {
+      "email": "efefefef@sfsef",
+      "password": "$2a$10$hlTIXbZ0Onqph3.Q0R.oeOaT4aJT5vVlju/kwvjWOpbmN8T774t9a",
+      "id": 1
+    },
+    {
+      "email": "dsf@aef.com",
+      "password": "$2a$10$R14lTqyJaIMEHIwiSk.96OVAbRGtvu3CwpZ0XsVg5.PY.VRBKrvYK",
+      "id": 2
+    },
+    {
+      "email": "feruz@gmail.com",
+      "password": "$2a$10$5e4zhYC9VomSwzc0uc1XseReuoeRwuJRUCdExDiF0gr0jKNVsl/tq",
+      "id": 3
+    },
+    {
+      "email": "wlyor@af.com",
+      "password": "$2a$10$ySX0R26vc.blkwNnM43nLO.yhrpDKNsE1Yd8QqbA8XEDdr8fKLtLq",
+      "id": 4
+    }
+  ],
   "banners": [
     {
       "id": 1,
@@ -22,16 +44,38 @@
       "ctaText": "Batafsil"
     }
   ],
-
   "categories": [
-    { "id": 1, "name": "Elektronika", "icon": "💻" },
-    { "id": 2, "name": "Kiyim", "icon": "👕" },
-    { "id": 3, "name": "Sport", "icon": "⚽" },
-    { "id": 4, "name": "Uy-ro'zg'or", "icon": "🏠" },
-    { "id": 5, "name": "Go'zallik", "icon": "💄" },
-    { "id": 6, "name": "Kitoblar", "icon": "📚" }
+    {
+      "id": 1,
+      "name": "Elektronika",
+      "icon": "💻"
+    },
+    {
+      "id": 2,
+      "name": "Kiyim",
+      "icon": "👕"
+    },
+    {
+      "id": 3,
+      "name": "Sport",
+      "icon": "⚽"
+    },
+    {
+      "id": 4,
+      "name": "Uy-ro'zg'or",
+      "icon": "🏠"
+    },
+    {
+      "id": 5,
+      "name": "Go'zallik",
+      "icon": "💄"
+    },
+    {
+      "id": 6,
+      "name": "Kitoblar",
+      "icon": "📚"
+    }
   ],
-
   "products": [
     {
       "id": 1,

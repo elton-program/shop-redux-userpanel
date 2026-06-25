@@ -10,9 +10,11 @@ import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { addToCart } from "../features/CartSlice";
+import { wish } from "../features/WishlistSlice";
 const Home = () => {
   const dispatch = useDispatch();
   const cart = useSelector((state) => state.cart.cart);
+  const wishlist = useSelector((state) => state.wishlist.wishlist);
   const {
     data: product,
     isError,
@@ -39,7 +41,8 @@ const Home = () => {
         <div className="wrap-nav">
           <div className="navbar">
             <Link to="/">Home</Link>
-            <Link to="/cart">Basket ({cart.length})</Link>
+            <Link to="/wishlist">❤️({wishlist.length})</Link>
+            <Link to="/cart">🛒({cart.length})</Link>
           </div>
         </div>
         <div>
@@ -63,8 +66,10 @@ const Home = () => {
             )}
           </div>
           <div className="wrap">
-            {fakeData?.map((p) =>
-              p ? (
+            {fakeData?.map((p) => {
+              if (!p) return null;
+              const isLiked = !!wishlist?.find((item) => item.id === p.id);
+              return (
                 <div className="mini" key={p?.id}>
                   <div className="img-wrap">
                     <img src={p?.image} className="im" width={149} alt="" />
@@ -73,12 +78,31 @@ const Home = () => {
                   <p>Rating: {p?.rating}</p>
                   <p>Price: {p?.price}</p>
                   <p>Review-Count: {p?.reviewCount}</p>
-                  <button className="btn b" onClick={() => dispatch(addToCart(p))}>
-                    Add To Basket
-                  </button>
+                  <div
+                    className="display2"
+                    style={{ gap: "10px", margin: "10px 0" }}
+                  >
+                    <button
+                      className="btn b"
+                      onClick={() => dispatch(addToCart(p))}
+                    >
+                      Add To Basket
+                    </button>
+                    <button
+                      className="btn"
+                      style={{
+                        background: isLiked ? "red" : "#ccc",
+                        color: "white",
+                        padding: "5px 12px",
+                      }}
+                      onClick={() => dispatch(wish(p))}
+                    >
+                      {isLiked ? "🤍" : "❤️"}
+                    </button>
+                  </div>
                 </div>
-              ) : null,
-            )}
+              );
+            })}
           </div>
           <div className="shop p">
             <h1 className="t">Footer</h1>
