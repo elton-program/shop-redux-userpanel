@@ -9,6 +9,7 @@ import {
 } from "../features/CartSlice";
 import Log from "./Log";
 const Cart = () => {
+  const wishlist = useSelector((state) => state.wishlist.wishlist);
   const cart = useSelector((state) => state.cart.cart);
   const guestMod = useSelector((state) => state.cart.guestMod);
   const dispatch = useDispatch();
@@ -32,7 +33,8 @@ const Cart = () => {
       <div className="wrap-nav">
         <div className="navbar">
           <Link to="/">Home</Link>
-          <Link to="/cart">Korzinga</Link>
+          <Link to="/wishlist">❤️({wishlist.length})</Link>
+          <Link to="/cart">🛒</Link>
         </div>
       </div>
       <div className="cart-wr">
@@ -80,12 +82,53 @@ const Cart = () => {
               SotibOlish();
             }}
           >
-            Sotib olish !
+            {cart.length ? "Sotib olish !" : "Mahsulot yoq !"}
           </button>
         </div>
       </div>
       <div className="shop p">
-        <h1 className="t">Footer</h1>
+        <div className="footer">
+          <div class="m1">
+            <h1>Shop</h1>
+          </div>
+          <div class="m1">
+            <p class="mnogo">
+              Home
+              <br />
+              <br />
+              Product
+              <br />
+              <br />
+              Blog
+              <br />
+              <br />
+              Pricing
+              <br />
+              <br />
+              Testimonials
+              <br />
+              <br />
+              Contact Us
+            </p>
+          </div>
+          <div class="m1">
+            <p class="mnogo">
+              Delivery Information
+              <br />
+              <br />
+              Privacy Policy
+              <br />
+              <br />
+              Terms & Condition
+              <br />
+              <br />
+              Search Terms
+              <br />
+              <br />
+              Order & Return
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

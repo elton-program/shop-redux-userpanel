@@ -17,8 +17,7 @@ const Responsive = () => {
       slidesPerView={1}
     >
       {product?.map((p) => (
-        <SwiperSlide className="swiper" key={p.id}>
-          <img width={800} src={p.image} className="img" alt={p.title} />
+        <SwiperSlide className="swiper" key={p.id} style={{ backgroundImage: `url(${p.image})`, backgroundSize: "cover" , height: "400px",width: "100%", display: "flex", flexDirection: "column", justifyContent: "end", alignItems: "center",paddingBottom: "20px", color: "white", textShadow: "1px 1px 2px black" }}>
           <h2>{p.title}</h2>
           <h3>{p.subtitle}</h3>
         </SwiperSlide>

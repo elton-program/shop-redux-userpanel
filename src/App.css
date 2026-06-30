@@ -5,10 +5,10 @@
   box-sizing: border-box;
 }
 .swiper {
-  margin-top: 50px;
-  width: 800px;
-  height: 400px;
-  text-align: center;
+  margin-top: 35px;
+  width: 100%;
+  padding: 20px;
+  color: white;
 }
 .mini h2 {
   font-size: 16px;
@@ -96,6 +96,12 @@
 .btn-log:active{
   background-color: #000000;  
 }
+.bl{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+}
 .btn {
   background-color: white;
   width: 45%;
@@ -117,8 +123,6 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  margin-top: auto;
-  margin-bottom: 8px;
 }
 .btn2 {
   background-color: white;
@@ -136,27 +140,25 @@
   border-radius: 20px;
   height: 300px;
 }
-.p {
-  height: 200px !important;
-}
+
 .t {
   text-align: center;
 }
 .wrap {
   padding: 20px;
+  border:#dbdbdb solid 3px;
   margin: auto;
-  background-color: rgb(10, 10, 10);
-  border-radius: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  width: 800px;
+  width: 90%;
+  border-radius: 20px;
   gap: 50px;
   margin-bottom: 20px;
 }
 .navbar {
-  width: 800px;
+  width: 90%;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -219,11 +221,13 @@
   color: rgb(240, 240, 240);
 }
 .mini {
-  width: 150px;
+  width: 200px;
   display: flex;
+  background-color: rgb(0, 0, 0);
   align-items: start;
   flex-direction: column;
-  height: 370px;
+  height: auto;
+  padding: 10px;
   border-radius: 20px;
   color: white;
 }
@@ -232,12 +236,13 @@
 }
 .im {
   border-radius: 20px;
-  width: 150px;
+  width: 178px;
+  border: #424242 solid 2px;
   height: 200px;
   object-fit: cover;
 }
 .categor {
-  width: 800px;
+  width: 90%;
   margin: 100px auto;
   display: flex;
   align-items: center;
@@ -249,13 +254,25 @@
 }
 .shop {
   width: 100%;
-  height: 50px;
+  height: auto;
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: auto;
   background-color: rgb(10, 10, 10);
+}
+.footer{
+  width: 800px;
+  height: 350px;
+  background-color: rgb(10, 10, 10);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.m1{
+  height: 200px;
+  width: 200px;
 }
 .mi {
   display: flex;
