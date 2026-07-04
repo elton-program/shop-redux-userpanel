@@ -6,6 +6,7 @@ import {
   incrementCount,
   decrementCount,
   CartMinus,
+  setGuestMod,
 } from "../features/CartSlice";
 import Log from "./Log";
 const Cart = () => {
@@ -14,6 +15,7 @@ const Cart = () => {
   const guestMod = useSelector((state) => state.cart.guestMod);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const obshiy = cart.reduce((sum, item) => sum + item.price * item.count, 0);
   const SotibOlish = () => {
     if (cart.length) {
       if (guestMod) {
@@ -21,20 +23,41 @@ const Cart = () => {
         localStorage.setItem("olindi", "true");
         navigate("/log");
       } else {
-        alert("Yangi tolovlar bilan tabriklaymiz 😊");
+        navigate("/olish");
       }
     } else {
       alert("mahsulot yoq");
       return;
     }
   };
+  const handleLog = () => {
+    localStorage.removeItem("token");
+    dispatch(setGuestMod(true));
+  };
   return (
     <div>
       <div className="wrap-nav">
         <div className="navbar">
-          <Link to="/">Home</Link>
-          <Link to="/wishlist">❤️({wishlist.length})</Link>
-          <Link to="/cart">🛒</Link>
+          <Link className="text" to="/">
+            Home
+          </Link>
+          <div className="bl">
+            <Link className="text" to="/wishlist">
+              <span>🤍({wishlist.length})</span>
+            </Link>
+            <Link className="text" to="/cart">
+              <span>🛒({cart.length})</span>
+            </Link>
+            {localStorage.getItem("token") && !guestMod ? (
+              <button className="lg" onClick={handleLog}>
+                Log Out
+              </button>
+            ) : (
+              <button className="lg">
+                <Link to="/log">Register</Link>
+              </button>
+            )}
+          </div>
         </div>
       </div>
       <div className="cart-wr">
@@ -75,24 +98,26 @@ const Cart = () => {
           )}
         </div>
 
-        <div className="room">
-          <button
-            className="sotib btn1"
-            onClick={() => {
-              SotibOlish();
-            }}
-          >
-            {cart.length ? "Sotib olish !" : "Mahsulot yoq !"}
-          </button>
-        </div>
+        {cart.length > 0 ? (
+          <div className="room">
+            <button
+              className="sotib btn1"
+              onClick={() => {
+                SotibOlish();
+              }}
+            >
+              Sotib olish ! {obshiy}$
+            </button>
+          </div>
+        ) : null}
       </div>
       <div className="shop p">
         <div className="footer">
-          <div class="m1">
+          <div className="m1">
             <h1>Shop</h1>
           </div>
-          <div class="m1">
-            <p class="mnogo">
+          <div className="m1">
+            <p className="mnogo">
               Home
               <br />
               <br />
@@ -111,8 +136,8 @@ const Cart = () => {
               Contact Us
             </p>
           </div>
-          <div class="m1">
-            <p class="mnogo">
+          <div className="m1">
+            <p className="mnogo">
               Delivery Information
               <br />
               <br />

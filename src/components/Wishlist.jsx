@@ -1,24 +1,48 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ochirish } from "../features/WishlistSlice";
 import {
   addToCart,
   incrementCount,
   decrementCount,
+  setGuestMod,
 } from "../features/CartSlice";
 import "../App.css";
 const Wishlist = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const cart = useSelector((state) => state.cart.cart);
+  const guestMod = useSelector((state) => state.cart.guestMod);
   const wishlist = useSelector((state) => state.wishlist.wishlist);
+  const handleLog = () => {
+    localStorage.removeItem("token");
+    dispatch(setGuestMod(true));
+  };
   return (
     <div>
       <div className="wrap-nav">
         <div className="navbar">
-          <Link to="/">Home</Link>
-          <Link to="/wishlist">❤️</Link>
-          <Link to="/cart">🛒({cart.length})</Link>
+          <Link className="text" to="/">
+            Home
+          </Link>
+          <div className="bl">
+            <Link className="text" to="/wishlist">
+              <span>🤍({wishlist.length})</span>
+            </Link>
+            <Link className="text" to="/cart">
+              <span>🛒({cart.length})</span>
+            </Link>
+            {localStorage.getItem("token") && !guestMod ? (
+              <button className="lg" onClick={handleLog}>
+                Log Out
+              </button>
+            ) : (
+              <button className="lg">
+                <Link to="/log">Register</Link>
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -85,11 +109,11 @@ const Wishlist = () => {
       </div>
       <div className="shop p">
         <div className="footer">
-          <div class="m1">
+          <div className="m1">
             <h1>Shop</h1>
           </div>
-          <div class="m1">
-            <p class="mnogo">
+          <div className="m1">
+            <p className="mnogo">
               Home
               <br />
               <br />
@@ -108,8 +132,8 @@ const Wishlist = () => {
               Contact Us
             </p>
           </div>
-          <div class="m1">
-            <p class="mnogo">
+          <div className="m1">
+            <p className="mnogo">
               Delivery Information
               <br />
               <br />

@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   cart: [],
-  guestMod: false,
+  guestMod: true,
 };
 const cartSlice = createSlice({
   name: "cart",
@@ -43,8 +43,11 @@ const cartSlice = createSlice({
     CartMinus: (state, action) => {
       state.cart = state.cart.filter((item) => item.id !== action.payload);
     },
+    AllCartMinus: (state) => {
+      state.cart = [];
+    }
   },
 });
-export const { addToCart, incrementCount, decrementCount, CartMinus , setGuestMod} =
+export const { addToCart, incrementCount, decrementCount, CartMinus , setGuestMod, AllCartMinus } =
   cartSlice.actions;
 export default cartSlice.reducer;

@@ -5,15 +5,23 @@ import {
 } from "../features/ProductSlice";
 import "../App.css";
 import Swiper from "../swiper/Swiper";
-import { data } from "react-router-dom";
+import { data, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
-import { addToCart, incrementCount, decrementCount } from "../features/CartSlice";
+import {
+  addToCart,
+  incrementCount,
+  decrementCount,
+  setGuestMod,
+} from "../features/CartSlice";
 import { wish } from "../features/WishlistSlice";
+import SwiperNew from "./swiper/SwiperNew";
 const Home = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const cart = useSelector((state) => state.cart.cart);
+  const guestMod = useSelector((state) => state.cart.guestMod);
   const wishlist = useSelector((state) => state.wishlist.wishlist);
   const {
     data: product,
@@ -25,6 +33,14 @@ const Home = () => {
   const { data: categories } = useGetCategoriesQuery();
   const [fakeData, setFakeData] = useState([]);
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      dispatch(setGuestMod(true));
+    } else {
+      dispatch(setGuestMod(false));
+    }
+  }, [dispatch]);
+  useEffect(() => {
     if (product) {
       setFakeData(product);
     }
@@ -33,23 +49,55 @@ const Home = () => {
     const result = product.filter((item) => item.categoryId == id);
     setFakeData(result);
   };
-  if (isLoading) return <h1>Loading......</h1>;
+  const handleLog = () => {
+    localStorage.removeItem("token");
+    dispatch(setGuestMod(true));
+  };
+  if (isLoading)
+    return (
+      <h1
+        style={{
+          textAlign: "center",
+          color: "#BE1A1A",
+          marginTop: "200px",
+          fontSize: "70px",
+        }}
+      >
+        Loading......
+      </h1>
+    );
   if (isError) return <h1>{error.message}</h1>;
   if (isSuccess)
     return (
       <div>
         <div className="wrap-nav">
           <div className="navbar">
-            <Link to="/">Home</Link>
+            <Link className="text" to="/">
+              Home
+            </Link>
             <div className="bl">
-              <Link to="/wishlist">❤️({wishlist.length})</Link>
-              <Link to="/cart">🛒({cart.length})</Link>
+              <Link className="text" to="/wishlist">
+                <span>🤍({wishlist.length})</span>
+              </Link>
+              <Link className="text" to="/cart">
+                <span>🛒({cart.length})</span>
+              </Link>
+              {localStorage.getItem("token") && !guestMod ? (
+                <button className="lg" onClick={handleLog}>
+                  Log Out
+                </button>
+              ) : (
+                <button className="lg">
+                  <Link to="/log">Register</Link>
+                </button>
+              )}
             </div>
           </div>
         </div>
         <div>
           <div>
-            <Swiper />
+            {/* <Swiper /> */}
+            <SwiperNew />
           </div>
           <div className="categor">
             {categories?.map((p) =>
@@ -77,10 +125,13 @@ const Home = () => {
                   <div className="img-wrap">
                     <img src={p?.image} className="im" width={149} alt="" />
                   </div>
-                  <h2>{p?.title}</h2>
-                  <p>Rating: {p?.rating}</p>
-                  <p>Price: {p?.price}</p>
-                  <p>Review-Count: {p?.reviewCount}</p>
+                  <div>
+                    <h2>{p?.title}</h2>
+                    <p>Rating: {p?.rating}</p>
+                    <p>Price: {p?.price}</p>
+                    <p>Review-Count: {p?.reviewCount}</p>
+                  </div>
+
                   {inCart ? <p>Count: {inCart.count}</p> : null}
                   <div
                     className="display2"
@@ -113,13 +164,11 @@ const Home = () => {
                     <button
                       className="btn"
                       style={{
-                        background: isLiked ? "red" : "#ccc",
-                        color: "white",
                         padding: "5px 12px",
                       }}
                       onClick={() => dispatch(wish(p))}
                     >
-                      {isLiked ? "🤍" : "❤️"}
+                      {isLiked ? "❤️" : "🤍"}
                     </button>
                   </div>
                 </div>
@@ -128,11 +177,11 @@ const Home = () => {
           </div>
           <div className="shop p">
             <div className="footer">
-              <div class="m1">
+              <div className="m1">
                 <h1>Shop</h1>
               </div>
-              <div class="m1">
-                <p class="mnogo">
+              <div className="m1">
+                <p className="mnogo">
                   Home
                   <br />
                   <br />
@@ -151,8 +200,8 @@ const Home = () => {
                   Contact Us
                 </p>
               </div>
-              <div class="m1">
-                <p class="mnogo">
+              <div className="m1">
+                <p className="mnogo">
                   Delivery Information
                   <br />
                   <br />

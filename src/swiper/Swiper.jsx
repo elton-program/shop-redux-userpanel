@@ -8,7 +8,6 @@ const Responsive = () => {
   const { data: product, isLoading, isError, error } =
     useGetBannersQuery();
 
-  if (isLoading) return <h1>Loading...</h1>;
 
   if (isError) return <h1>{error.message}</h1>;
 
