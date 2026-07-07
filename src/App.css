@@ -4,7 +4,7 @@
   font-family: sans-serif;
   box-sizing: border-box !important;
 }
-body{
+body {
   background-color: rgb(255, 255, 255);
 }
 .swiper {
@@ -21,18 +21,17 @@ body{
   text-overflow: ellipsis;
   width: 90%;
 }
-span{
+span {
   padding: 10px 20px;
   border-radius: 5px;
   color: white;
-  background-color: #BE1A1A;
+  background-color: #1567ff;
 }
-.text{
-  color: #BE1A1A !important;
+.text {
+  color: #1567ff !important;
   font-weight: 700;
 }
 .mini p {
-
   font-size: 13px;
   color: black;
   margin-bottom: 4px;
@@ -40,12 +39,12 @@ span{
 .btn2:hover {
   color: white;
 }
-.btn1:hover{
+.btn1:hover {
   transform: translateY(-2px);
   color: white;
 }
-.lg{
-  background-color: #BE1A1A;
+.lg {
+  background-color: #1567ff;
   color: white;
   width: 20%;
   height: 38px;
@@ -56,13 +55,13 @@ span{
   align-items: center;
   justify-content: center;
 }
-.hr{
+.hr {
   height: 40px;
   width: 3px;
   background-color: #747474;
 }
-.btn1{
-  background-color: #BE1A1A;
+.btn1 {
+  background-color: #1567ff;
   width: 45%;
   height: 32px;
   color: white;
@@ -76,25 +75,25 @@ span{
   font-weight: bold;
   transition: all 0.2s ease;
 }
-.button{
+.button {
   width: 100%;
   height: 40px;
   border-radius: 5px;
   border: none;
-  background-color: #BE1A1A;
+  background-color: #1567ff;
 }
-.a{
+.a {
   color: white;
   text-decoration: none;
   font-size: 18px;
   font-weight: 500;
 }
-.a:hover{
-  text-decoration:underline;
+.a:hover {
+  text-decoration: underline;
   cursor: pointer;
 }
-.div{
-  border: #BE1A1A 3px solid;
+.div {
+  border: #1567ff 3px solid;
   background-color: white;
   display: flex;
   align-items: center;
@@ -106,46 +105,46 @@ span{
   padding: 50px;
   gap: 10px;
 }
-.div2{
-  background-color:white;
+.div2 {
+  background-color: white;
   width: 100%;
   height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.inp{
+.inp {
   width: 100%;
   height: 20%;
   border-radius: 3px;
   border: 1px solid rgb(104, 104, 104);
   padding: 5px;
 }
-.btn-log{
+.btn-log {
   margin-top: 5px;
   width: 100%;
   height: 30px;
   border-radius: 10px;
   border: none;
-  background-color: #BE1A1A;
+  background-color: #1567ff;
   color: white;
   transition: all 0.3s ease;
 }
-.btn-log:hover{
+.btn-log:hover {
   background-color: #2c2c2c;
 }
-.btn-log:active{
-  background-color: #000000;  
+.btn-log:active {
+  background-color: #000000;
 }
-.bl{
+.bl {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 50px;
-  width:60%;
+  width: 60%;
 }
 .btn {
-  background-color: #BE1A1A;
+  background-color: #1567ff;
   color: white;
   width: 60%;
   height: 40px;
@@ -157,7 +156,7 @@ span{
   font-size: 16px;
   transition: all 0.2s ease;
 }
-.b{
+.b {
   width: 100%;
 }
 .display2 {
@@ -168,11 +167,11 @@ span{
   gap: 3px;
 }
 .btn2 {
-  background-color: #BE1A1A;
+  background-color: #1567ff;
   width: 100%;
   height: 32px;
   margin-top: 3px;
-  color: #F8EBAB;
+  color: #f8ebab;
   border: none;
   border-radius: 5px;
   display: flex;
@@ -214,9 +213,9 @@ span{
   justify-content: center;
 }
 .af {
-  color: #BE1A1A;
+  color: #1567ff;
 }
-.carts{
+.carts {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -235,15 +234,15 @@ span{
   gap: 50px;
   justify-content: space-between;
 }
-.room{
+.room {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.sotib{
+.sotib {
   width: 100%;
-  background-color: #BE1A1A;
+  background-color: #1567ff;
   color: white;
 }
 .wrap-nav {
@@ -267,7 +266,7 @@ span{
 .mini {
   width: 220px;
   display: flex;
-  background-color:white;
+  background-color: white;
   align-items: start;
   flex-direction: column;
   height: auto;
@@ -299,14 +298,14 @@ span{
 .shop {
   width: 100%;
   height: auto;
-  color: #BE1A1A;
+  color: #1567ff;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: auto;
   background-color: white;
 }
-.footer{
+.footer {
   width: 90%;
   height: 350px;
   background-color: white;
@@ -314,7 +313,7 @@ span{
   align-items: center;
   justify-content: space-between;
 }
-.m1{
+.m1 {
   height: 200px;
   width: 200px;
 }
@@ -330,7 +329,7 @@ span{
   transition: all 0.2s ease;
 }
 .mi:hover {
-  background-color: #e63946;
+  background-color: #1567ff;
 }
 .h1 {
   font-size: 70px;

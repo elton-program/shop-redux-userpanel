@@ -5,27 +5,23 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "./swiper.css";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 
 const Responsive = () => {
   const { data: product, isLoading, isError, error } = useGetBannersQuery();
-
-
   if (isError) return <h1>{error.message}</h1>;
-
   return (
     <>
       <Swiper
-        centeredSlides={true}
         autoplay={{
           delay: 2500,
           disableOnInteraction: false,
         }}
-        pagination={{
-          clickable: true,
-        }}
+        // pagination={{
+        //   type: "progressbar",
+        // }}
         navigation={true}
-        modules={[Autoplay, Pagination, Navigation]}
+        modules={[Autoplay, Navigation]}
         className="mySwiper"
       >
         {product?.map((p) => (

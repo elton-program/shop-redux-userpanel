@@ -9,6 +9,7 @@ import { data, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
+import Skeleton from "react-loading-skeleton";
 import {
   addToCart,
   incrementCount,
@@ -55,16 +56,68 @@ const Home = () => {
   };
   if (isLoading)
     return (
-      <h1
-        style={{
-          textAlign: "center",
-          color: "#BE1A1A",
-          marginTop: "200px",
-          fontSize: "70px",
-        }}
-      >
-        Loading......
-      </h1>
+      <div>
+        <div
+          style={{
+            backgroundColor: "#ebebeb",
+            width: "95%",
+            margin: "10px auto 0",
+          }}
+        >
+          <Skeleton height={24} count={5} width={"100%"} />
+        </div>
+        <div
+          style={{
+            backgroundColor: "#ebebeb",
+            width: "95%",
+            margin: "50px auto 0",
+          }}
+        >
+          <Skeleton height={24} count={20} width={"100%"} />
+        </div>
+        <div
+          style={{
+            backgroundColor: "#ebebeb",
+            width: "95%",
+            margin: "50px auto 0",
+            display: "flex",
+            justifyContent: "space-between",
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: "#ebebeb",
+              width: "20%",
+            }}
+          >
+            <Skeleton height={24} count={8} width={"100%"} />
+          </div>
+          <div
+            style={{
+              backgroundColor: "#ebebeb",
+              width: "20%",
+            }}
+          >
+            <Skeleton height={24} count={8} width={"100%"} />
+          </div>
+          <div
+            style={{
+              backgroundColor: "#ebebeb",
+              width: "20%",
+            }}
+          >
+            <Skeleton height={24} count={8} width={"100%"} />
+          </div>
+          <div
+            style={{
+              backgroundColor: "#ebebeb",
+              width: "20%",
+            }}
+          >
+            <Skeleton height={24} count={8} width={"100%"} />
+          </div>
+        </div>
+      </div>
     );
   if (isError) return <h1>{error.message}</h1>;
   if (isSuccess)
@@ -95,7 +148,7 @@ const Home = () => {
           </div>
         </div>
         <div>
-          <div>
+          <div style={{height:"400px"}}>
             {/* <Swiper /> */}
             <SwiperNew />
           </div>
